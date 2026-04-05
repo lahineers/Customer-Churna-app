@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Customer Churn Predictor — Stylesheet
+   Clean, modern card-based design with churn-themed colour palette.
+   ========================================================================== */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg:            #0f1117;
+    --card-bg:       #1a1d27;
+    --border:        #2a2d3a;
+    --text:          #e2e4eb;
+    --text-muted:    #8b8fa3;
+    --accent:        #6c5ce7;
+    --accent-hover:  #5a4bd4;
+    --churn:         #e74c3c;
+    --safe:          #2ecc71;
+    --input-bg:      #12141c;
+    --radius:        10px;
+    --transition:    0.25s ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ---- Container ---- */
+.container {
+    max-width: 1000px;
+    width: 80%;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+}
+
+/* ---- Header ---- */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.header .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+/* ---- Single-column layout ---- */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ---- Cards ---- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+/* ---- Form Sections ---- */
+.form-section {
+    margin-bottom: 1.5rem;
+}
+
+.form-section h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ---- Form Rows (grid) ---- */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+/* ---- Inputs & Labels ---- */
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.form-group select,
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: border var(--transition);
+}
+
+.form-group select:focus,
+.form-group input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form-group select option {
+    background: var(--input-bg);
+    color: var(--text);
+}
+
+/* ---- Submit Button ---- */
+#submit-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+}
+
+#submit-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+#submit-btn:active {
+    transform: translateY(0);
+}
+
+#submit-btn:disabled {
+    background: #444;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---- Result Card ---- */
+.result-card {
+    align-self: center;
+    width: 100%;
+}
+
+.result-card h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+/* ---- Spinner ---- */
+.spinner {
+    margin: 2rem auto 0.75rem;
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Prediction Badge ---- */
+.prediction-badge {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+}
+
+.prediction-badge.churn {
+    background: rgba(231, 76, 60, 0.12);
+    color: var(--churn);
+    border: 1px solid var(--churn);
+}
+
+.prediction-badge.safe {
+    background: rgba(46, 204, 113, 0.12);
+    color: var(--safe);
+    border: 1px solid var(--safe);
+}
+
+/* ---- Probability Bar ---- */
+.probability-section { margin-bottom: 1rem; }
+
+.probability-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.probability-bar-back {
+    height: 12px;
+    background: var(--input-bg);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.probability-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.6s ease, background 0.3s ease;
+    width: 0%;
+}
+
+/* ---- Result Details ---- */
+.result-details {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+/* ---- Error Toast ---- */
+.error-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--churn);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 90vw;
+}
+
+#error-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* ---- Animations ---- */
+.result-card {
+    animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
